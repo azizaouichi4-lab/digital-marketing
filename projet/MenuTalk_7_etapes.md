@@ -1,17 +1,18 @@
 # MenuTalk by Menu4All : le menu qui vous parle
 
 **Projet : De l'idéation à la conception d'une application intelligente en Marketing Digital (Chapitre 2)**
+
 Med Aziz Aouichi · 2e année Systèmes d'Information de Gestion · ESSECT · 2026
 
 > **En une phrase :** le client scanne le QR code de sa table et **discute avec le menu** (« quelque chose de sain, sans lactose, 15 DT max »). Un assistant IA lui propose les bons produits du café, prépare sa commande, et un **club fidélité** intégré au même QR (facultatif) cumule ses points et permet au café de lui envoyer des offres personnalisées.
 
-**Démo interactive :** voir le dossier `menutalk-demo/` (lien Vercel dans le README).
+**Démo interactive :** https://menutalk-demo.vercel.app · **Dépôt GitHub :** https://github.com/azizaouichi4-lab/digital-marketing
 
 ---
 
 ## Étape 1 : du problème à l'idée
 
-| | |
+| Élément | Réponse |
 |---|---|
 | **Problème** | **Côté client :** le menu QR classique est un PDF qu'on fait défiler sans fin. Impossible de filtrer selon son budget, ses allergies ou ses envies, et il faut appeler le serveur pour chaque question. **Côté café :** le client part et le café perd tout contact avec lui. La carte de fidélité en papier se perd et le café ne connaît pas les goûts de ses clients. |
 | **Cible** | **Clients finaux :** clients des cafés et restaurants (étudiants, jeunes actifs, familles), notamment ceux qui ont un budget, un régime ou une allergie. **Clients payants :** les cafés et restaurants locaux en Tunisie (déjà clients de Menu4All pour leurs menus QR et sites web). |
@@ -172,6 +173,7 @@ Entrées → Agent Assistant → RAG → Agent Contrôleur (qui renvoie à l'Ass
 Le coût des appels IA : on filtre par code, on met en cache, on utilise un modèle léger, et c'est financé par l'abonnement. Les données personnelles : opt-in, minimum de données, désinscription (loi 2004-63). Les allergies : vérification sur fiche, confirmation par le serveur. Le spam : 2 notifications par semaine maximum, validées par le gérant.
 
 **Questions pièges possibles**
+
 - *« Ça existe déjà ? »* Les menus QR existent, mais ce sont des PDF statiques ; les cartes de fidélité existent, mais en papier ou dans une application séparée. La combinaison menu conversationnel + commande + fidélité dans un seul QR, vérifiée sur les données du café, n'existe pas dans les cafés locaux à notre connaissance.
 - *« Et si l'IA se trompe ? »* Trois sécurités : le Contrôleur compare aux fiches officielles, l'IA dit quand elle ne sait pas, et l'humain valide (client, puis serveur).
 - *« Comment gagnez-vous de l'argent ? »* Abonnement mensuel pour le café, ajouté à l'offre Menu4All existante (menu QR + site web).
