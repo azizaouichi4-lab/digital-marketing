@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MenuTalk by Menu4All · Le menu qui vous parle</title>
+  <meta name="description" content="MenuTalk : un menu QR conversationnel avec assistant IA de commande et programme de fidélité intégré, pour les cafés et restaurants locaux." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark">💬</span>
+        <span>MenuTalk <small>by Menu4All</small></span>
+      </a>
+      <nav>
+        <a href="#demo">Démo</a>
+        <a href="#concept">Concept</a>
+        <a href="#etapes">Les 7 étapes</a>
+        <a href="#schema">Schéma</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="pill">Projet Marketing Digital · ESSECT 2026</p>
+      <h1>Le menu qui <em>vous parle</em>.</h1>
+      <p class="hero-lead">
+        Le client scanne le QR code, puis <b>discute avec le menu</b> : « quelque chose de sain, sans lactose, moins de 15 DT ».
+        L'assistant IA trouve les bons plats, prend la commande et cumule les <b>points de fidélité</b>.
+        Le café, lui, garde le lien avec ses clients grâce à des <b>notifications personnalisées</b>.
+      </p>
+      <div class="hero-cta">
+        <a href="#demo" class="b b-main">Essayer la démo ↓</a>
+        <a href="#etapes" class="b b-line">Voir les 7 étapes</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMO -->
+  <section id="demo" class="demo">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Démonstration interactive</p>
+        <h2>Essayez-le comme un client.</h2>
+        <p>Cliquez dans le téléphone. À gauche, vous êtes le gérant du café. À droite, vous voyez ce que font les agents IA en coulisses.</p>
+      </div>
+
+      <div class="stage">
+        <!-- MANAGER PANEL -->
+        <aside class="panel manager">
+          <h3>🏪 Côté café <small>(tableau de bord gérant)</small></h3>
+          <div class="kpis">
+            <div><b id="kpi-members">248</b><span>clients inscrits</span></div>
+            <div><b id="kpi-orders">31</b><span>commandes via IA aujourd'hui</span></div>
+            <div><b>-35%</b><span>temps de prise de commande</span></div>
+          </div>
+          <h4>Envoyer une campagne</h4>
+          <p class="hint">Uniquement aux clients ayant donné leur accord.</p>
+          <div class="campaigns">
+            <button data-camp="happy">🎉 Happy hour 16h–18h : -20 % sur les boissons</button>
+            <button data-camp="miss">☕ « On ne vous a pas vu depuis 2 semaines ! »</button>
+            <button data-camp="bday">🎂 Anniversaire : dessert offert</button>
+            <button data-camp="match">🎯 Offre ciblée selon les goûts du client</button>
+          </div>
+          <h4>Outils de démo</h4>
+          <div class="tools">
+            <button id="sim-visit">+1 visite (fidélité)</button>
+            <button id="sim-loyal">Charger un client fidèle (9/10)</button>
+            <button id="reset" class="ghost">↺ Recommencer</button>
+          </div>
+        </aside>
+
+        <!-- PHONE -->
+        <div class="phone-wrap">
+          <div class="phone" id="phone">
+            <div class="notch"></div>
+            <div class="status"><span id="clock">9:41</span><span>📶 🔋</span></div>
+            <div class="notif" id="notif" role="status">
+              <div class="notif-app">💬 MenuTalk · Café Jasmin <span>maintenant</span></div>
+              <div class="notif-title" id="notif-title"></div>
+              <div class="notif-body" id="notif-body"></div>
+            </div>
+
+            <!-- SCREEN 1: SCAN -->
+            <div class="screen active" id="s-scan">
+              <div class="scan-box">
+                <div class="qr" aria-hidden="true">
+                  <svg viewBox="0 0 29 29"><path id="qrpath" fill="currentColor"/></svg>
+                  <div class="laser"></div>
+                </div>
+                <p class="scan-txt">QR code détecté · Table 4</p>
+              </div>
+              <div class="welcome">
+                <div class="cafe-logo">🌸</div>
+                <h3>Café Jasmin</h3>
+                <p>La Marsa · Table 4</p>
+                <button class="b b-main full" id="open-menu">Ouvrir le menu MenuTalk</button>
+                <p class="tiny">Aucune application à télécharger</p>
+              </div>
+            </div>
+
+            <!-- SCREEN 2: OPT-IN -->
+            <div class="screen" id="s-optin">
+              <div class="optin">
+                <div class="optin-icon">⭐</div>
+                <h3>Rejoindre le club fidélité ?</h3>
+                <p>1 visite = 1 point. <b>10 points = 1 boisson offerte.</b> Recevez aussi nos offres et événements.</p>
+                <label>Prénom <input id="in-name" value="Aziz" autocomplete="off" /></label>
+                <label>Téléphone <input id="in-phone" value="+216 •• ••• •••" autocomplete="off" /></label>
+                <label class="check"><input type="checkbox" id="in-consent" checked /> J'accepte de recevoir des offres (2 max / semaine, désinscription en 1 clic).</label>
+                <button class="b b-main full" id="join">Rejoindre le club</button>
+                <button class="b-text" id="skip">Continuer sans compte →</button>
+                <p class="tiny">C'est facultatif : le menu et l'assistant marchent sans compte.</p>
+              </div>
+            </div>
+
+            <!-- SCREEN 3: APP -->
+            <div class="screen" id="s-app">
+              <div class="app-head">
+                <div>
+                  <b>Café Jasmin</b>
+                  <span id="hello">Table 4</span>
+                </div>
+                <div class="points-pill" id="points-pill" hidden>⭐ <span id="pts">0</span>/10</div>
+              </div>
+
+              <!-- TAB: ASSISTANT -->
+              <div class="tab active" id="t-chat">
+                <div class="chat" id="chat" aria-live="polite"></div>
+                <div class="chips" id="chips">
+                  <button>🥗 Quelque chose de sain</button>
+                  <button>💸 J'ai 12 DT</button>
+                  <button>🚫 Sans lactose</button>
+                  <button>🍰 Un truc sucré</button>
+                  <button>🥪 Salé, j'ai faim</button>
+                  <button>🧊 Boisson froide</button>
+                  <button>✨ Surprends-moi</button>
+                </div>
+                <form class="composer" id="composer">
+                  <input id="msg" placeholder="Ex : sain, sans gluten, max 15 DT…" autocomplete="off" />
+                  <button aria-label="Envoyer">➤</button>
+                </form>
+              </div>
+
+              <!-- TAB: MENU -->
+              <div class="tab" id="t-menu">
+                <div class="menu-list" id="menu-list"></div>
+              </div>
+
+              <!-- TAB: LOYALTY -->
+              <div class="tab" id="t-loyal">
+                <div class="loyal" id="loyal"></div>
+              </div>
+
+              <!-- CART SHEET -->
+              <div class="sheet" id="sheet">
+                <div class="sheet-inner">
+                  <div class="sheet-head"><b>Ma commande</b><button id="close-sheet" aria-label="Fermer">✕</button></div>
+                  <div id="cart-items"></div>
+                  <div class="cart-total"><span>Total</span><b id="cart-total">0,000 DT</b></div>
+                  <button class="b b-main full" id="send-order">Envoyer la commande au serveur</button>
+                  <p class="tiny">Le serveur confirme votre commande avant préparation.</p>
+                </div>
+              </div>
+
+              <nav class="tabbar">
+                <button data-tab="t-chat" class="on">💬<span>Assistant</span></button>
+                <button data-tab="t-menu">📖<span>Menu</span></button>
+                <button data-tab="t-loyal">⭐<span>Fidélité</span></button>
+                <button id="cart-btn">🛒<span>Panier</span><i id="cart-count">0</i></button>
+              </nav>
+            </div>
+          </div>
+        </div>
+
+        <!-- AGENTS LOG -->
+        <aside class="panel log">
+          <h3>🧠 Coulisses IA <small>(ce que voient les agents)</small></h3>
+          <div class="legend">
+            <span class="ag a1">Assistant</span>
+            <span class="ag a2">RAG menu</span>
+            <span class="ag a3">Contrôleur</span>
+            <span class="ag a4">Fidélité</span>
+          </div>
+          <ol id="log"><li class="sys">En attente du scan du QR code…</li></ol>
+        </aside>
+      </div>
+      <p class="disclaimer">Prototype de démonstration : l'assistant est simulé dans le navigateur et le menu est fictif. Dans la version réelle, un modèle de langage (GPT, Gemini ou Claude) remplace le simulateur.</p>
+    </div>
+  </section>
+
+  <!-- CONCEPT -->
+  <section id="concept" class="concept">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Le concept</p>
+        <h2>Avant / avec MenuTalk</h2>
+      </div>
+      <div class="vs">
+        <div class="vs-card before">
+          <h3>Menu QR classique</h3>
+          <ul>
+            <li>Un PDF qu'on fait défiler sans fin</li>
+            <li>Impossible de filtrer par budget, allergie ou envie</li>
+            <li>Il faut appeler le serveur pour chaque question</li>
+            <li>Le client repart et le café ne le revoit peut-être jamais</li>
+            <li>Carte de fidélité en papier… perdue</li>
+          </ul>
+        </div>
+        <div class="vs-card after">
+          <h3>MenuTalk</h3>
+          <ul>
+            <li>On <b>parle</b> au menu en français, arabe, darija ou anglais</li>
+            <li>Filtre intelligent : budget, ingrédients, sucré/salé, sain</li>
+            <li>Commande préparée en quelques secondes, validée par le serveur</li>
+            <li>Club fidélité intégré au même QR (facultatif)</li>
+            <li>Notifications ciblées : événements, retour, anniversaire</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 STEPS -->
+  <section id="etapes" class="steps">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Méthode du chapitre 2</p>
+        <h2>Les 7 étapes, appliquées à MenuTalk</h2>
+      </div>
+      <div class="step-grid">
+        <article class="step">
+          <span class="n">1</span>
+          <h3>Du problème à l'idée</h3>
+          <p><b>Problème :</b> les clients perdent du temps à choisir (menus longs, allergies, budget) et les cafés perdent le contact avec leurs clients.</p>
+          <p><b>Cible :</b> cafés et restaurants locaux en Tunisie, et leurs clients.</p>
+          <p><b>Solution :</b> un menu QR conversationnel + un club fidélité.</p>
+          <p><b>Nom :</b> MenuTalk, « le menu qui parle ».</p>
+        </article>
+        <article class="step">
+          <span class="n">2</span>
+          <h3>Fonctionnalités et originalité</h3>
+          <ol>
+            <li>Assistant de commande conversationnel (budget, goûts, allergies).</li>
+            <li>Club fidélité intégré au QR (points et récompenses).</li>
+            <li>Campagnes de notifications personnalisées pour le café.</li>
+          </ol>
+          <p><b>Originalité :</b> le menu, la commande et la fidélité dans <b>un seul QR</b>, sans application. Les réponses viennent du vrai menu du café et sont vérifiées.</p>
+        </article>
+        <article class="step">
+          <span class="n">3</span>
+          <h3>Approche IA</h3>
+          <p><b>Combinaison : RAG + multi-agents.</b></p>
+          <p>Le <b>RAG</b> fournit la fiche menu (ingrédients, allergènes, prix, stock) et les règles de fidélité. Trois <b>agents</b> : Assistant de commande, Contrôleur (vérification), Fidélité/CRM.</p>
+        </article>
+        <article class="step">
+          <span class="n">4</span>
+          <h3>Données et outils</h3>
+          <p><b>Données :</b> demande du client (chat), menu et stock du café, fiche allergènes, profil fidélité (avec consentement), calendrier des événements.</p>
+          <p><b>Outils :</b> recherche dans le menu, panier/commande, base fidélité, envoi SMS/WhatsApp.</p>
+        </article>
+        <article class="step">
+          <span class="n">5</span>
+          <h3>Schéma de fonctionnement</h3>
+          <p>Scan du QR → Assistant (comprend la demande) → RAG menu → Contrôleur (prix, allergènes, stock) → Panier → <b>Validation par le serveur</b> → Agent Fidélité (+1 point, offres).</p>
+          <a href="#schema" class="more">Voir le schéma →</a>
+        </article>
+        <article class="step">
+          <span class="n">6</span>
+          <h3>Scénario concret</h3>
+          <p>Aziz, table 4 : « sain, sans lactose, 15 DT max ». MenuTalk filtre les 19 produits, propose thé, jus, salade de fruits, avocado toast, et un <b>combo dans le budget</b> : salade de fruits + jus d'orange = 13 DT. Le contrôleur vérifie : pas de lait, prix exacts. Le serveur valide, Aziz gagne 1 point (9/10). Plus tard : « Il vous manque 1 visite pour une boisson offerte ! »</p>
+        </article>
+        <article class="step">
+          <span class="n">7</span>
+          <h3>Contraintes et responsabilité</h3>
+          <p><b>Coût :</b> les appels IA coûtent cher, donc on filtre d'abord le menu par code et on garde en cache les questions fréquentes ; l'IA n'est appelée que pour le dialogue.</p>
+          <p><b>Éthique :</b> données personnelles (consentement, loi tunisienne 2004-63, INPDP) ; une allergie mal gérée est dangereuse, donc vérification sur la fiche ingrédients et confirmation humaine. Pas de spam : 2 notifications max par semaine.</p>
+        </article>
+        <article class="step check">
+          <span class="n">✓</span>
+          <h3>Checklist finale</h3>
+          <ul class="ticks">
+            <li>Problème, cible, solution nommée</li>
+            <li>3 fonctionnalités + valeur ajoutée</li>
+            <li>Approche IA justifiée</li>
+            <li>Données et outils identifiés</li>
+            <li>Schéma : entrées, rôles, interactions, résultat</li>
+            <li>Scénario concret</li>
+            <li>Contrainte + enjeu éthique avec mesures</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHEMA -->
+  <section id="schema" class="schema">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Étape 5</p>
+        <h2>Schéma de fonctionnement</h2>
+      </div>
+      <div class="flow">
+        <div class="node in"><b>Entrées</b><span>Scan QR (café + table) · message du client : envie, budget, ingrédients · profil fidélité (si accord)</span></div>
+        <div class="arrow">↓</div>
+        <div class="node a1"><b>Agent Assistant de commande</b><span>Comprend la demande (intention, budget, exclusions), pose une question si besoin</span></div>
+        <div class="arrow">↓ interroge</div>
+        <div class="node rag"><b>RAG : base de connaissances du café</b><span>Menu du jour · ingrédients et allergènes · prix et stock · règles de fidélité</span></div>
+        <div class="arrow">↓ propositions</div>
+        <div class="node a3"><b>Agent Contrôleur</b><span>Vérifie prix, allergènes, disponibilité ; si erreur, il renvoie à l'Assistant</span></div>
+        <div class="loop">↺ correction si nécessaire</div>
+        <div class="arrow">↓</div>
+        <div class="node human"><b>Validation humaine</b><span>Le client confirme son panier → le serveur valide la commande</span></div>
+        <div class="arrow">↓</div>
+        <div class="node a4"><b>Agent Fidélité / CRM</b><span>+1 point, récompense à 10 points, segmentation des goûts, propose des campagnes (validées par le gérant)</span></div>
+        <div class="arrow">↓</div>
+        <div class="node out"><b>Résultats</b><span>Commande plus rapide et adaptée · client fidélisé · café qui garde le contact</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p><b>MenuTalk by Menu4All</b> · Projet de Marketing Digital, ESSECT 2026 · Med Aziz Aouichi</p>
+      <p class="tiny">Café Jasmin, prix et clients sont fictifs (données de démonstration).</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
